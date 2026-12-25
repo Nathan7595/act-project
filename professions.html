@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Мамандықтар және бағалар — Цифрлық еркіндік</title>
+  <meta name="description" content="Цифрлық мамандықтардың салыстырмалы динамикалық кестесі: іздеу, сүзгілеу, сұрыптау, жаңа жол қосу және localStorage сақтау.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232540D9'/%3E%3Crect x='7' y='9' width='18' height='4' rx='2' fill='%23FFD84D'/%3E%3Crect x='7' y='16' width='12' height='4' rx='2' fill='%23FFFFFF'/%3E%3Crect x='7' y='23' width='8' height='2' rx='1' fill='%23E6EBFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function(){try{var t=localStorage.getItem("freelance_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Цифрлық еркіндік</span>
+        <span class="brand-sub">кәсіби бағыттаушы</span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Негізгі мәзір">
+        <a href="index.html">Басты бет</a>
+        <a href="professions.html" class="active" aria-current="page">Мамандықтар</a>
+        <a href="ai-hub.html">AI-орталық</a>
+        <a href="media.html">Медиа және бастау</a>
+        <a href="about.html">Қорытынды</a>
+      </nav>
+      <div class="header-controls">
+        <button class="icon-btn" id="themeToggle" type="button" aria-pressed="false" title="Қараңғы тақырыпқа ауысу">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <span class="theme-label">Түнгі</span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Мәзірді ашу">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Мәзір</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <section class="page-intro">
+        <span class="kicker">2-бөлім • Нарықтық бағдар</span>
+        <h1>Цифрлық мамандықтар және қызмет бағалары</h1>
+        <p class="lead">Төмендегі интерактивті кестеде Қазақстан мен шетелдік фриланс нарығында ең жиі кездесетін 10 бағыт берілген. Кез келген баған бойынша сұрыптаңыз, санатпен сүзгілеңіз, өз мамандығыңызды қосыңыз немесе бар жолды өңдеңіз — барлық өзгеріс браузердің <code>localStorage</code> жадында сақталады.</p>
+      </section>
+
+      <section id="clusters">
+        <h2>Негізгі 4 кәсіби кластер</h2>
+        <div class="four">
+          <div class="box">
+            <h3>Әзірлеу</h3>
+            <p class="small muted">Лендинг, веб-интерфейс, Telegram-бот және QA-тестілеу. Логика мен кодқа қызығатындарға лайық.</p>
+          </div>
+          <div class="box">
+            <h3>Дизайн</h3>
+            <p class="small muted">UX/UI прототип, логотип, баннер және презентация. Behance портфолиосы басты рөл атқарады.</p>
+          </div>
+          <div class="box">
+            <h3>Деректер және AI</h3>
+            <p class="small muted">Excel/SQL есептері, Python скрипттері, API байланыстыру және бизнес-процестерді автоматтандыру.</p>
+          </div>
+          <div class="box">
+            <h3>Маркетинг / Медиа</h3>
+            <p class="small muted">SMM сүйемелдеу, жарнама мәтіні және Reels/YouTube бейнемонтажы. Шағын бизнеспен жұмыс көп.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="dynamic-table">
+        <h2>Динамикалық мамандықтар кестесі</h2>
+
+        <div class="stat-strip" aria-live="polite">
+          <div class="stat-card">
+            <span class="stat-label">Көрсетілген бағыт саны</span>
+            <span class="stat-val" id="statCount">10</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Орташа жоба құны</span>
+            <span class="stat-val" id="statAvgKzt">0 ₸</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Ең жоғары мөлшерлеме</span>
+            <span class="stat-val" id="statMax">0 ₸</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Жоғары сұраныс үлесі</span>
+            <span class="stat-val" id="statHighShare">0%</span>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <label class="field">
+            Іздеу (атауы, құралы, санаты)
+            <input id="tableSearch" type="search" placeholder="Мысалы: Figma, Python, бот...">
+          </label>
+          <label class="field">
+            Санат
+            <select id="categoryFilter">
+              <option value="all">Барлық санаттар</option>
+              <option value="Әзірлеу">Әзірлеу</option>
+              <option value="Дизайн">Дизайн</option>
+              <option value="Деректер және AI">Деректер және AI</option>
+              <option value="Маркетинг және мәтін">Маркетинг және мәтін</option>
+            </select>
+          </label>
+          <label class="field">
+            Сұраныс деңгейі
+            <select id="demandFilter">
+              <option value="all">Барлығы</option>
+              <option value="Жоғары">Жоғары</option>
+              <option value="Орташа">Орташа</option>
+              <option value="Бастапқы">Бастапқы</option>
+            </select>
+          </label>
+          <button type="button" class="btn subtle" id="resetDataBtn">Бастапқы тізім</button>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table" id="professionsTable">
+            <thead>
+              <tr>
+                <th><button type="button" class="sort-btn" data-sort="name" data-label="Мамандық">Мамандық <span class="sort-ind">↕</span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="category" data-label="Санат">Санат <span class="sort-ind">↕</span></button></th>
+                <th>Негізгі құралдар</th>
+                <th><button type="button" class="sort-btn" data-sort="priceKzt" data-label="Орташа бағасы">Орташа баға (₸) <span class="sort-ind">↓</span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="priceUsd" data-label="Баламасы">Балама ($) <span class="sort-ind">↕</span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="demand" data-label="Сұраныс">Сұраныс <span class="sort-ind">↕</span></button></th>
+                <th>Әрекеттер</th>
+              </tr>
+            </thead>
+            <tbody id="professionsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="status-line info" id="tableStatus" role="status">Доллар баламасы есептік 1 USD = 500 ₸ бағамымен көрсетілген. Нақты нарықтық бағамды <a href="ai-hub.html">AI-агенттен</a> тексеруге болады.</div>
+
+        <div class="editor-card">
+          <h3 id="formTitle">Жаңа мамандық қосу</h3>
+          <form id="professionForm" class="form-grid" novalidate>
+            <label class="field">
+              Мамандық атауы
+              <input id="fName" type="text" placeholder="Мысалы: Мобильді әзірлеуші (Flutter)" required>
+            </label>
+            <label class="field">
+              Санат
+              <select id="fCategory">
+                <option value="Әзірлеу">Әзірлеу</option>
+                <option value="Дизайн">Дизайн</option>
+                <option value="Деректер және AI">Деректер және AI</option>
+                <option value="Маркетинг және мәтін">Маркетинг және мәтін</option>
+              </select>
+            </label>
+            <label class="field">
+              Сұраныс деңгейі
+              <select id="fDemand">
+                <option value="Жоғары">Жоғары</option>
+                <option value="Орташа">Орташа</option>
+                <option value="Бастапқы">Бастапқы</option>
+              </select>
+            </label>
+            <label class="field span-2">
+              Негізгі құралдар
+              <input id="fTools" type="text" placeholder="Мысалы: Dart, Flutter, Firebase" required>
+            </label>
+            <label class="field">
+              Орташа жоба құны (₸)
+              <input id="fPrice" type="number" min="10000" step="5000" placeholder="250000" required>
+            </label>
+            <div class="span-3" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+              <button type="submit" class="btn" id="saveRowBtn">Кестеге қосу</button>
+              <button type="button" class="btn alt" id="cancelEditBtn" style="display:none">Өңдеуді тоқтату</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-meta">
+          <p class="footer-title">Цифрлық еркіндік — оқу веб-жобасы</p>
+          <p><strong>Автор:</strong> Дүйсен Нұржан (Дүйсен Нұржан Нишанбайұлы)</p>
+          <p><strong>Оқу орны:</strong> «Нархоз университеті» КЕАҚ, Цифрлық технологиялар мектебі</p>
+          <p><strong>Мамандық:</strong> Digital Engineering, 1-курс • <strong>Пән:</strong> АКТ</p>
+        </div>
+        <div>
+          <p class="footer-title">Бөлімдер</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Басты бет</a></li>
+            <li><a href="professions.html">Мамандықтар және бағалар</a></li>
+            <li><a href="ai-hub.html">AI-орталық</a></li>
+            <li><a href="media.html">Медиа және бастау жолы</a></li>
+            <li><a href="about.html">Қорытынды және AI құралдары</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Байланыс</p>
+          <ul class="footer-links">
+            <li><a href="mailto:nurzhan.duisen@narxoz.kz">nurzhan.duisen@narxoz.kz</a></li>
+            <li><a href="https://upwork.com" target="_blank" rel="noopener">Upwork</a></li>
+            <li><a href="https://behance.net" target="_blank" rel="noopener">Behance</a></li>
+            <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Дүйсен Нұржан • Алматы қ., Нархоз университеті</span>
+        <button type="button" class="back-to-top" id="backToTop">Жоғарыға ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/table.js"></script>
+</body>
+</html>
