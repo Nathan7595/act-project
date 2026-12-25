@@ -1,6 +1,24 @@
 (function () {
   const STORAGE_KEY = "freelance_table_data_v1";
-  const KZT_PER_USD = 500;
+  const RATE_CACHE_KEY = "freelance_fx_cache_v1";
+  const DEFAULT_KZT_PER_USD = 500;
+  const MIN_PRICE = 10000;
+  const MAX_PRICE = 5000000;
+
+  function loadFxRate() {
+    try {
+      const raw = localStorage.getItem(RATE_CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Number.isFinite(parsed.KZT) && parsed.KZT > 100) {
+          return { rate: Number(parsed.KZT), cached: true, updatedAt: parsed.updatedAt || "" };
+        }
+      }
+    } catch (_) {}
+    return { rate: DEFAULT_KZT_PER_USD, cached: false, updatedAt: "" };
+  }
+
+  let fxInfo = loadFxRate();
 
   const DEFAULT_ROWS = [
     { id: 1, name: "Веб-әзірлеуші (Frontend)", category: "Әзірлеу", tools: "HTML, CSS, JavaScript", priceKzt: 185000, demand: "Жоғары" },
@@ -27,7 +45,7 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed)) return parsed;
       }
     } catch (_) {}
     return DEFAULT_ROWS.map(function (r) { return Object.assign({}, r); });
@@ -40,7 +58,21 @@
   }
 
   function getUsd(kzt) {
-    return Math.round(kzt / KZT_PER_USD);
+    return Math.round(kzt / fxInfo.rate);
+  }
+
+  function updateRateNote() {
+    const el = document.getElementById("tableRateNote");
+    if (!el) return;
+    if (fxInfo.cached) {
+      el.textContent =
+        "Доллар баламасы AI-агент кэшіндегі бағаммен есептелген: 1 USD = " +
+        fxInfo.rate.toFixed(2) + " ₸" + (fxInfo.updatedAt ? " (" + fxInfo.updatedAt + ")" : "") + ".";
+    } else {
+      el.textContent =
+        "Доллар баламасы базалық есептік бағаммен есептелген: 1 USD = " +
+        DEFAULT_KZT_PER_USD + " ₸ (нақты бағамды алу үшін AI-орталықты ашыңыз).";
+    }
   }
 
   function formatKzt(val) {
@@ -118,13 +150,16 @@
   function updateSortIndicators() {
     document.querySelectorAll("button.sort-btn").forEach(function (btn) {
       const key = btn.getAttribute("data-sort");
+      const label = btn.getAttribute("data-label") || "";
       const ind = btn.querySelector(".sort-ind");
       if (!ind) return;
       if (key === sortKey) {
         ind.textContent = sortDir === "asc" ? "↑" : "↓";
-        btn.setAttribute("aria-label", btn.getAttribute("data-label") + " — сұрыпталған (" + sortDir + ")");
+        const dirText = sortDir === "asc" ? "өсу ретімен" : "кему ретімен";
+        btn.setAttribute("aria-label", label + " — сұрыпталған (" + dirText + ")");
       } else {
         ind.textContent = "↕";
+        btn.setAttribute("aria-label", label + " бойынша сұрыптау");
       }
     });
   }
@@ -132,6 +167,8 @@
   function render() {
     const tbody = document.getElementById("professionsBody");
     if (!tbody) return;
+    fxInfo = loadFxRate();
+    updateRateNote();
     const list = getFiltered();
     updateStats(list);
     updateSortIndicators();
@@ -144,7 +181,9 @@
       td.className = "muted";
       td.style.textAlign = "center";
       td.style.padding = "22px";
-      td.textContent = "Сүзгі бойынша мамандық табылмады. Іздеу сұрауын өзгертіп көріңіз.";
+      td.textContent = rows.length === 0
+        ? "Кесте бос. Жаңа мамандық қосыңыз немесе «Бастапқы тізім» батырмасын басыңыз."
+        : "Сүзгі бойынша мамандық табылмады. Іздеу сұрауын өзгертіп көріңіз.";
       tr.appendChild(td);
       tbody.appendChild(tr);
       return;
@@ -217,6 +256,14 @@
     el.className = "status-line " + (type || "info");
   }
 
+  function setFormStatus(text, type) {
+    const el = document.getElementById("formStatus");
+    if (!el) return;
+    el.textContent = text;
+    el.className = text ? "status-line span-3 " + (type || "info") : "status-line span-3";
+    el.style.minHeight = text ? "1.4em" : "0";
+  }
+
   function startEdit(id) {
     const item = rows.find(function (r) { return r.id === id; });
     if (!item) return;
@@ -239,15 +286,18 @@
     document.getElementById("formTitle").textContent = "Жаңа мамандық қосу";
     document.getElementById("saveRowBtn").textContent = "Кестеге қосу";
     document.getElementById("cancelEditBtn").style.display = "none";
+    setFormStatus("", "");
   }
 
   function deleteRow(id) {
     const item = rows.find(function (r) { return r.id === id; });
+    if (!item) return;
+    if (!window.confirm("«" + item.name + "» жолын өшіргіңіз келе ме?")) return;
     rows = rows.filter(function (r) { return r.id !== id; });
     if (editingId === id) resetFormMode();
     saveRows();
     render();
-    if (item) setStatus("«" + item.name + "» жолы өшірілді және өзгеріс сақталды.", "info");
+    setStatus("«" + item.name + "» жолы өшірілді және өзгеріс сақталды.", "info");
   }
 
   function init() {
@@ -278,6 +328,7 @@
     const resetFiltersBtn = document.getElementById("resetDataBtn");
     if (resetFiltersBtn) {
       resetFiltersBtn.addEventListener("click", function () {
+        if (!window.confirm("Кестедегі барлық өзгерісті тастап, бастапқы 10 мамандықты қалпына келтіру керек пе?")) return;
         rows = DEFAULT_ROWS.map(function (r) { return Object.assign({}, r); });
         document.getElementById("tableSearch").value = "";
         document.getElementById("categoryFilter").value = "all";
@@ -307,8 +358,10 @@
         const priceKzt = Number(document.getElementById("fPrice").value);
         const demand = document.getElementById("fDemand").value;
 
-        if (name.length < 2 || tools.length < 2 || !Number.isFinite(priceKzt) || priceKzt < 10000) {
-          setStatus("Барлық өрістерді дұрыс толтырыңыз (ең төменгі баға — 10 000 ₸).", "err");
+        if (name.length < 2 || tools.length < 2 || !Number.isFinite(priceKzt) || priceKzt < MIN_PRICE || priceKzt > MAX_PRICE) {
+          const msg = "Барлық өрістерді дұрыс толтырыңыз (баға диапазоны: 10 000 – 5 000 000 ₸).";
+          setFormStatus(msg, "err");
+          setStatus(msg, "err");
           return;
         }
 
@@ -318,16 +371,22 @@
               ? { id: r.id, name: name, category: category, tools: tools, priceKzt: Math.round(priceKzt), demand: demand }
               : r;
           });
-          setStatus("«" + name + "» жазбасы жаңартылды.", "ok");
+          const msg = "«" + name + "» жазбасы жаңартылды.";
+          saveRows();
+          resetFormMode();
+          render();
+          setFormStatus(msg, "ok");
+          setStatus(msg, "ok");
         } else {
           const nextId = rows.reduce(function (m, r) { return Math.max(m, r.id); }, 0) + 1;
           rows.unshift({ id: nextId, name: name, category: category, tools: tools, priceKzt: Math.round(priceKzt), demand: demand });
-          setStatus("«" + name + "» кестеге сәтті қосылды және localStorage-та сақталды.", "ok");
+          const msg = "«" + name + "» кестеге сәтті қосылды және localStorage-та сақталды.";
+          saveRows();
+          resetFormMode();
+          render();
+          setFormStatus(msg, "ok");
+          setStatus(msg, "ok");
         }
-
-        saveRows();
-        resetFormMode();
-        render();
       });
     }
 

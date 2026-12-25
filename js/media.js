@@ -60,7 +60,9 @@
       const q = prompt.toLowerCase();
       if (q.includes("дерек") || q.includes("анализ") || q.includes("график") || q.includes("sql") || q.includes("python")) return "analytics";
       if (q.includes("дизайн") || q.includes("figma") || q.includes("ux") || q.includes("ui") || q.includes("прототип")) return "design";
+      if (/(^|[^a-zа-яәіңғүұқөһ])(ai|бот|жасанды|интеллект|автомат)/i.test(q)) return "network";
       if (q.includes("әлем") || q.includes("қашық") || q.includes("upwork") || q.includes("глобал") || q.includes("карта")) return "network";
+      if (/(^|[^a-zа-яәіңғүұқөһ])(smm|смм|видео|монтаж|таргет|reels)/i.test(q)) return "media";
       return "workspace";
     }
 
@@ -85,7 +87,21 @@
         }
       });
       if (cur) out.push(cur);
-      return out.slice(0, 2);
+      if (out.length > 2) {
+        let second = out[1].replace(/[.,;:\s]+$/, "");
+        while (second.length > 1 && ctx.measureText(second + "…").width > maxW) {
+          second = second.slice(0, -1);
+        }
+        return [out[0], second + "…"];
+      }
+      if (out.length === 2 && ctx.measureText(out[1]).width > maxW) {
+        let second = out[1];
+        while (second.length > 1 && ctx.measureText(second + "…").width > maxW) {
+          second = second.slice(0, -1);
+        }
+        return [out[0], second + "…"];
+      }
+      return out;
     }
 
     function render(prompt, palKey) {
@@ -194,6 +210,25 @@
           ctx.beginPath(); ctx.arc(n[0], n[1], main ? 18 : 11, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = p.ink; ctx.lineWidth = 2; ctx.stroke();
         });
+      } else if (kind === "media") {
+        // Video timeline + SMM post frame
+        drawRoundRect(98, 108, 360, 206, 8, p.ink, null, 0);
+        drawRoundRect(110, 120, 336, 152, 4, p.soft, null, 0);
+        ctx.fillStyle = p.accent;
+        ctx.beginPath(); ctx.arc(278, 196, 30, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = p.card;
+        ctx.beginPath(); ctx.moveTo(270, 182); ctx.lineTo(294, 196); ctx.lineTo(270, 210); ctx.closePath(); ctx.fill();
+        drawRoundRect(118, 286, 320, 10, 5, p.line, null, 0);
+        drawRoundRect(118, 286, 165, 10, 5, p.mark, null, 0);
+        // Side social/campaign cards
+        drawRoundRect(486, 108, 214, 106, 8, p.card, p.ink, 2);
+        drawRoundRect(504, 126, 46, 46, 6, p.mark, p.ink, 1.5);
+        drawRoundRect(562, 128, 118, 14, 4, p.ink, null, 0);
+        drawRoundRect(562, 150, 88, 12, 4, p.line, null, 0);
+        drawRoundRect(504, 184, 178, 14, 4, p.soft, null, 0);
+        drawRoundRect(486, 228, 214, 86, 8, p.accent, p.ink, 2);
+        drawRoundRect(504, 248, 120, 14, 4, p.card, null, 0);
+        drawRoundRect(504, 274, 166, 12, 4, p.mark, null, 0);
       } else {
         // Minimalist desk & laptop workspace
         drawRoundRect(142, 114, 380, 198, 8, p.ink, null, 0);
@@ -277,8 +312,21 @@
 
   function initMediaPlayers() {
     const video = document.getElementById("docVideo");
-    const chapterBtns = document.querySelectorAll(".chapter-btn");
+    const chapterBtns = Array.from(document.querySelectorAll(".chapter-btn"));
     if (video && chapterBtns.length) {
+      const times = chapterBtns.map(function (b) { return Number(b.getAttribute("data-time")) || 0; });
+
+      function syncChapter() {
+        const cur = video.currentTime || 0;
+        let activeIdx = 0;
+        for (let i = 0; i < times.length; i++) {
+          if (cur + 0.15 >= times[i]) activeIdx = i;
+        }
+        chapterBtns.forEach(function (b, idx) {
+          b.classList.toggle("active", idx === activeIdx);
+        });
+      }
+
       chapterBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
           const sec = Number(btn.getAttribute("data-time")) || 0;
@@ -287,14 +335,27 @@
           video.play().catch(function () {});
         });
       });
+      video.addEventListener("timeupdate", syncChapter);
+      video.addEventListener("seeked", syncChapter);
+      syncChapter();
     }
 
     const audio = document.getElementById("studioAudio");
     const playBtn = document.getElementById("studioPlayBtn");
     const loopBtn = document.getElementById("studioLoopBtn");
+    const volBtns = Array.from(document.querySelectorAll("button[data-vol]"));
     if (audio && playBtn) {
       function syncPlay() {
         playBtn.textContent = audio.paused ? "Ойнату" : "Кідірту";
+      }
+      function syncVolButtons() {
+        const curV = Number(audio.volume);
+        volBtns.forEach(function (b) {
+          const targetV = Number(b.getAttribute("data-vol"));
+          const isMatch = Math.abs(curV - targetV) < 0.05;
+          b.classList.toggle("active", isMatch);
+          b.setAttribute("aria-pressed", String(isMatch));
+        });
       }
       playBtn.addEventListener("click", function () {
         if (audio.paused) audio.play().then(syncPlay).catch(syncPlay);
@@ -303,12 +364,15 @@
       audio.addEventListener("play", syncPlay);
       audio.addEventListener("pause", syncPlay);
       audio.addEventListener("ended", syncPlay);
+      audio.addEventListener("volumechange", syncVolButtons);
 
-      document.querySelectorAll("button[data-vol]").forEach(function (b) {
+      volBtns.forEach(function (b) {
         b.addEventListener("click", function () {
           audio.volume = Number(b.getAttribute("data-vol"));
+          syncVolButtons();
         });
       });
+      syncVolButtons();
 
       if (loopBtn) {
         loopBtn.addEventListener("click", function () {

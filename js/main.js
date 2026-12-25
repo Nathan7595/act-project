@@ -173,6 +173,8 @@
         timeEl.textContent = "0:00 / " + formatTime(audio.duration);
       }
     });
+    audio.addEventListener("play", syncLabel);
+    audio.addEventListener("pause", syncLabel);
     audio.addEventListener("ended", syncLabel);
   }
 
@@ -187,6 +189,7 @@
       {
         label: "Веб-әзірлеу",
         shortLabel: "Веб-код",
+        tinyLabel: "Веб",
         share: 30,
         hourly: 28,
         projectKzt: 185,
@@ -196,6 +199,7 @@
       {
         label: "UX/UI дизайн",
         shortLabel: "UX/UI",
+        tinyLabel: "UX/UI",
         share: 19,
         hourly: 24,
         projectKzt: 155,
@@ -205,6 +209,7 @@
       {
         label: "Деректер / SQL",
         shortLabel: "Деректер",
+        tinyLabel: "Дерек",
         share: 14,
         hourly: 32,
         projectKzt: 210,
@@ -214,6 +219,7 @@
       {
         label: "AI-автоматтау",
         shortLabel: "AI / Bot",
+        tinyLabel: "AI",
         share: 12,
         hourly: 35,
         projectKzt: 230,
@@ -223,18 +229,20 @@
       {
         label: "SMM және контент",
         shortLabel: "SMM",
+        tinyLabel: "SMM",
         share: 15,
         hourly: 15,
-        projectKzt: 95,
+        projectKzt: 110,
         tools: "Instagram, Telegram, Ads",
         note: "Алматы мен Астанадағы шағын бизнес үшін жүйелі айлық жүргізу форматы кең тараған.",
       },
       {
         label: "Видеомонтаж",
         shortLabel: "Видео",
+        tinyLabel: "Видео",
         share: 10,
         hourly: 19,
-        projectKzt: 110,
+        projectKzt: 115,
         tools: "Premiere, DaVinci, CapCut",
         note: "Қысқа Reels/Shorts форматтарына және оқыту курстарына монтаждау қажет.",
       },
@@ -287,12 +295,13 @@
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      const pad = { top: 34, right: 18, bottom: 52, left: 48 };
+      const isNarrow = w < 420;
+      const pad = { top: 34, right: isNarrow ? 10 : 18, bottom: 52, left: isNarrow ? 36 : 48 };
       const cw = w - pad.left - pad.right;
       const ch = h - pad.top - pad.bottom;
       const meta = metricMeta[mode];
 
-      ctx.font = '12px "PT Sans", system-ui, sans-serif';
+      ctx.font = (isNarrow ? "10.5px " : "12px ") + '"PT Sans", system-ui, sans-serif';
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
       const steps = 4;
@@ -339,9 +348,9 @@
         ctx.fillText(valLabel, bx + barW / 2, by - (active ? 9 : 5));
 
         ctx.fillStyle = active ? ink : muted;
-        ctx.font = (active ? "700 " : "400 ") + '12px "PT Sans", system-ui, sans-serif';
+        ctx.font = (active ? "700 " : "400 ") + (isNarrow ? "10.5px " : "12px ") + '"PT Sans", system-ui, sans-serif';
         ctx.textBaseline = "top";
-        ctx.fillText(d.shortLabel, bx + barW / 2, pad.top + ch + 12);
+        ctx.fillText(isNarrow ? (d.tinyLabel || d.shortLabel) : d.shortLabel, bx + barW / 2, pad.top + ch + 12);
 
         barBoxes.push({ x: bx - 6, y: pad.top, w: barW + 12, h: ch + 30, i: i });
       });
@@ -370,6 +379,18 @@
       }
     });
 
+    canvas.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+        ev.preventDefault();
+        selectedIndex = (selectedIndex + 1) % data.length;
+        draw();
+      } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+        ev.preventDefault();
+        selectedIndex = (selectedIndex - 1 + data.length) % data.length;
+        draw();
+      }
+    });
+
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
         const nextMode = tab.getAttribute("data-metric");
@@ -385,6 +406,9 @@
 
     window.addEventListener("themechange", draw);
     window.addEventListener("resize", draw);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(draw);
+    }
     draw();
   }
 

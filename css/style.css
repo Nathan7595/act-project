@@ -19,9 +19,8 @@
   --danger-soft: #FDECEA;
   --radius: 6px;
   --radius-sm: 4px;
+  --grid-tint: rgba(16, 24, 40, 0.042);
   box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -45,6 +44,7 @@
     --warn-soft: #332713;
     --danger: #FF8E87;
     --danger-soft: #3B1C1E;
+    --grid-tint: rgba(234, 239, 250, 0.045);
   }
 }
 
@@ -68,6 +68,7 @@
   --warn-soft: #332713;
   --danger: #FF8E87;
   --danger-soft: #3B1C1E;
+  --grid-tint: rgba(234, 239, 250, 0.045);
 }
 
 html {
@@ -87,12 +88,18 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-tint) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-tint) 1px, transparent 1px);
+  background-size: 36px 36px;
   color: var(--ink);
   font: 17px/1.6 "PT Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 main {
@@ -153,10 +160,9 @@ img, video {
 }
 
 .wrap {
-  width: 100%;
-  max-width: 1120px;
+  width: min(92vw, 1380px);
+  max-width: 1380px;
   margin: 0 auto;
-  padding: 0 22px;
 }
 
 section {
@@ -188,6 +194,7 @@ section.no-border {
   z-index: 40;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 .header-inner {
@@ -405,7 +412,8 @@ section.no-border {
   font-size: 0.9rem;
 }
 
-.btn.subtle:hover {
+.btn.subtle:hover,
+.btn.subtle.active {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--soft);
@@ -1268,7 +1276,6 @@ table.data-table tbody tr:last-child td {
 .gallery-item img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  max-height: 215px;
   object-fit: cover;
 }
 
@@ -1456,7 +1463,7 @@ form.contact-form {
 .site-footer {
   background: var(--surface);
   border-top: 2px solid var(--ink);
-  padding: 32px 0 28px;
+  padding: 32px 0 calc(28px + env(safe-area-inset-bottom, 0px));
   margin-top: 20px;
   color: var(--muted);
   font-size: 0.94rem;

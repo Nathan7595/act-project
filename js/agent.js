@@ -9,7 +9,7 @@
       projectHours: { junior: 20, middle: 32, senior: 45 },
       trends: [
         "Шағын бизнес үшін жылдам бейімделгіш лендинг пен Telegram Web App сұранысы өсіп тұр.",
-        "Клиенттер қарапайым версткадан бөлек, базалық SEO және жүктелу жылдамдығын талап етеді.",
+        "Клиенттер қарапайым беттеуден бөлек, базалық SEO және жүктелу жылдамдығын талап етеді.",
         "Upwork-та бастаушылар үшін 1–2 нақты кейсі бар портфолио бағадан гөрі маңыздырақ.",
         "AI көмекшілер рутиналық кодты жеделдеткендіктен, жобалау логикасына мән артады.",
       ],
@@ -138,8 +138,8 @@
       summary.textContent =
         "Сараптамалық қорытынды: «" + seg.name + "» бағытында " + levelNames[level] +
         " деңгейімен айына " + hours + " сағат жұмыс істегенде болжамды табыс " +
-        formatKzt(monthlyKzt) + " шамасында қалыптасады. Табысты салықтан кейінгі таза қалдықпен есептеген дұрыс: " +
-        formatKzt(monthlyKzt - taxEstimate) + ".";
+        formatKzt(monthlyKzt) + " шамасында қалыптасады. Базалық салық бағдары (~3%) шегерілген шартты қалдық: " +
+        formatKzt(monthlyKzt - taxEstimate) + " (әлеуметтік төлемдерді ескермегенде).";
     }
   }
 
@@ -191,13 +191,24 @@
 
   function init() {
     if (!document.getElementById("agentSegment")) return;
-    ["agentSegment", "agentLevel", "agentHours"].forEach(function (id) {
+    ["agentSegment", "agentLevel"].forEach(function (id) {
       const el = document.getElementById(id);
       if (el) {
         el.addEventListener("change", renderCalculation);
-        el.addEventListener("input", renderCalculation);
       }
     });
+    const hoursEl = document.getElementById("agentHours");
+    if (hoursEl) {
+      function clampHoursInput() {
+        const raw = Number(hoursEl.value);
+        const clamped = Math.max(10, Math.min(200, Math.round(Number.isFinite(raw) && raw !== 0 ? raw : 60)));
+        if (String(clamped) !== hoursEl.value) hoursEl.value = String(clamped);
+        renderCalculation();
+      }
+      hoursEl.addEventListener("input", renderCalculation);
+      hoursEl.addEventListener("change", clampHoursInput);
+      hoursEl.addEventListener("blur", clampHoursInput);
+    }
     const refreshBtn = document.getElementById("agentRefreshBtn");
     if (refreshBtn) {
       refreshBtn.addEventListener("click", fetchLiveRates);

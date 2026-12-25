@@ -4,6 +4,7 @@
     { k: ["фриланс деген", "дегеніміз", "фриланс не", "фрилансер"], a: "Фриланс — тұрақты кеңсеге байланбай, нақты тапсырыспен жұмыс істеу форматы. Клиентті өзің табасың, мерзім мен бағаны келісесің және сапа үшін өзің жауап бересің." },
     { k: ["мамандық", "қандай жұмыс", "қай бағыт", "цифрлық"], a: "Қазақстан мен жаһандық нарықта сұранысы жоғары бағыттар: веб-әзірлеу, UX/UI дизайн, графикалық дизайн, деректер талдауы, AI-автоматтандыру, SMM, копирайтинг және видеомонтаж. Өзіңе сай бағытты табу үшін «Тест» деп жазыңыз." },
     { k: ["веб", "сайт", "frontend", "html", "css", "javascript", "код"], a: "Веб-әзірлеуші HTML, CSS және JavaScript арқылы лендинг пен веб-қосымшалар жасайды. Бастау үшін 2–3 түрлі сайт үлгісін жасап, GitHub Pages-ке жариялаңыз. Алғашқы чек ҚР нарығында шамамен 80–150 мың ₸." },
+    { k: ["тестілеу", "тестілеуші", "qa", "postman"], a: "QA-тестілеуші сайт пен мобильді қосымшалардағы қателерді тауып, сапасын тексереді. Бастау үшін браузердің DevTools құралын, Postman және чек-лист жасауды үйрену жеткілікті." },
     { k: ["ux", "ui", "figma", "интерфейс", "прототип"], a: "UX/UI дизайнер Figma-да мобильді және веб-интерфейстерді жобалайды. Тек әдемі экран емес, қолданушы жолы мен Auto Layout логикасын үйренген дұрыс. Жұмыстарды Behance-ке салыңыз." },
     { k: ["графика", "photoshop", "illustrator", "логотип", "баннер"], a: "Графикалық дизайнер логотип, фирмалық стиль, презентация және әлеуметтік желі визуалын жасайды. Алғашқы тапсырыстарды Kwork пен шағын бизнес чаттарынан табу оңай." },
     { k: ["дерек", "аналитик", "sql", "excel", "python", "power bi"], a: "Деректер талдаушысы Excel, SQL және Python арқылы бизнес есептері мен дашбордтар құрады. Бұл — бастапқы мөлшерлемесі жоғары әрі тұрақты сұранысы бар бағыт." },
@@ -53,8 +54,8 @@
     {
       q: "4/5. Алғашқы табысты қандай форматта алған ыңғайлы?",
       opts: [
-        { label: "Бір жолғы сайт немесе техникалық тапсырыс (80–180 мың ₸)", score: { web: 2, data: 1 } },
-        { label: "Фирмалық стиль, логотип немесе UI-кейс пакеті", score: { design: 2, smm: 1 } },
+        { label: "Бір жолғы сайт немесе техникалық тапсырыс (80–180 мың ₸)", score: { web: 3 } },
+        { label: "Фирмалық стиль, логотип немесе UI-кейс пакеті", score: { design: 3 } },
         { label: "Кешенді есеп, дашборд немесе бот автоматтандыру", score: { data: 3 } },
         { label: "Ай сайынғы контент пен бейне сүйемелдеу", score: { smm: 3 } },
       ],
@@ -62,10 +63,10 @@
     {
       q: "5/5. Саған қиындық туындағанда нені бірінші жасайсың?",
       opts: [
-        { label: "Құжаттаманы оқып, қатені қадамдап тексеремін", score: { web: 2, data: 2 } },
-        { label: "Үздік визуалды мысалдарды (Behance, Dribbble) зерттеймін", score: { design: 3 } },
-        { label: "Мәселені сандық деректермен салыстырып көремін", score: { data: 3 } },
-        { label: "Өзгелердің пікірін тыңдап, түрлі креатив нұсқа іздеймін", score: { smm: 3 } },
+        { label: "Құжаттаманы оқып, қатені қадамдап тексеремін", score: { web: 3, data: 1 } },
+        { label: "Үздік визуалды мысалдарды (Behance, Dribbble) зерттеймін", score: { design: 3, smm: 1 } },
+        { label: "Мәселені сандық деректермен салыстырып көремін", score: { data: 3, web: 1 } },
+        { label: "Өзгелердің пікірін тыңдап, түрлі креатив нұсқа іздеймін", score: { smm: 3, design: 1 } },
       ],
     },
   ];
@@ -99,7 +100,7 @@
       rate: "Бастаушы: 100 000 – 190 000 ₸ / жоба ($14–20/сағ)",
       platforms: "Upwork, Freelancer.com, отандық IT/сауда компаниялары",
       steps: [
-        "1-апта: Excel сводный кестелері мен SQL базалық сұраныстарын бекіту.",
+        "1-апта: Excel жиынтық кестелері мен SQL базалық сұраныстарын бекіту.",
         "2–3-апта: ашық деректер негізінде 1 дашборд немесе қарапайым Telegram-бот жасау.",
         "4-апта: шешімнің бизнеске беретін уақыт үнемін цифрмен көрсетіп, клиентке ұсыну.",
       ],
@@ -133,6 +134,30 @@
     scrollBottom();
   }
 
+  const WORD_CH = "a-zA-Z0-9а-яА-ЯёЁәіңғүұқөһӘІҢҒҮҰҚӨҺ";
+  const STRICT_BOTH = new Set(["ип", "жк", "ai", "ux", "ui", "тз", "smm", "смм", "sql", "qa", "бот"]);
+
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function keywordMatches(text, kw) {
+    const escaped = escapeRegex(kw);
+    if (STRICT_BOTH.has(kw)) {
+      const re = new RegExp("(^|[^" + WORD_CH + "])" + escaped + "($|[^" + WORD_CH + "])", "i");
+      return re.test(text);
+    }
+    const re = new RegExp("(^|[^" + WORD_CH + "])" + escaped, "i");
+    return re.test(text);
+  }
+
+  function isQuizTrigger(text) {
+    const q = text.toLowerCase().trim();
+    if (/тестілеу|qa/.test(q)) return false;
+    if (/^тест[!?.]*$/.test(q)) return true;
+    return /(тест\s*(бастау|өту|өтейін|өткім|тапсыру)|5\s*сұрақ|бағыт\s*тесті|кәсіби\s*тест)/.test(q);
+  }
+
   function findAnswer(query) {
     const q = query.toLowerCase();
     let best = null;
@@ -140,7 +165,7 @@
     RULES.forEach(function (rule) {
       let n = 0;
       rule.k.forEach(function (kw) {
-        if (q.includes(kw)) n++;
+        if (keywordMatches(q, kw)) n++;
       });
       if (n > bestScore) {
         bestScore = n;
@@ -148,71 +173,96 @@
       }
     });
     if (best) return best.a;
-    return "Сұрағыңызды нақтылай түсіңіз. Мына тақырыптар бойынша жауап бере аламын: мамандықтар, веб, UX/UI, деректер, AI, Upwork/Kwork, портфолио, салық (ЖК), ТЗ және алаяқтардан қорғану.";
+    return "Сұрағыңызды нақтылай түсіңіз. Мына тақырыптар бойынша жауап бере аламын: мамандықтар, веб, UX/UI, деректер, AI, QA-тестілеу, Upwork/Kwork, портфолио, салық (ЖК), ТЗ және алаяқтардан қорғану.";
   }
 
-  function disableQuizButtons(card) {
-    card.querySelectorAll("button.quiz-opt").forEach(function (b) {
+  function disableQuizButtons(container) {
+    if (!container) return;
+    container.querySelectorAll("button.quiz-opt").forEach(function (b) {
       b.disabled = true;
       b.style.opacity = "0.65";
       b.style.cursor = "default";
     });
   }
 
-  function renderQuizResult() {
-    let winner = "web";
-    let top = -1;
-    Object.keys(scores).forEach(function (k) {
-      if (scores[k] > top) {
-        top = scores[k];
-        winner = k;
-      }
-    });
-    const t = TRACKS[winner];
-    const box = document.createElement("div");
-    box.className = "quiz-result-box";
-
+  function appendTrackBlock(box, track, includeBadgeLabel) {
     const badge = document.createElement("span");
     badge.className = "mark";
-    badge.textContent = "Ұсынылатын бағыт";
+    badge.textContent = includeBadgeLabel;
+    box.appendChild(badge);
 
     const h4 = document.createElement("h4");
-    h4.textContent = t.title;
+    h4.textContent = track.title;
+    box.appendChild(h4);
 
     const pMeta = document.createElement("p");
     pMeta.style.margin = "0 0 6px";
     pMeta.style.fontSize = "0.93rem";
-    pMeta.innerHTML = "<strong>Құралдар:</strong> " + t.tools + "<br><strong>Бастапқы бағдар:</strong> " + t.rate + "<br><strong>Платформалар:</strong> " + t.platforms;
+    pMeta.innerHTML =
+      "<strong>Құралдар:</strong> " + track.tools +
+      "<br><strong>Бастапқы бағдар:</strong> " + track.rate +
+      "<br><strong>Платформалар:</strong> " + track.platforms;
+    box.appendChild(pMeta);
 
     const pSteps = document.createElement("div");
     pSteps.style.fontWeight = "700";
     pSteps.style.fontSize = "0.92rem";
     pSteps.textContent = "Алғашқы 30 күнге 3 қадам:";
+    box.appendChild(pSteps);
 
     const ol = document.createElement("ol");
     ol.style.fontSize = "0.91rem";
-    t.steps.forEach(function (s) {
+    track.steps.forEach(function (s) {
       const li = document.createElement("li");
       li.textContent = s;
       ol.appendChild(li);
     });
-
-    box.appendChild(badge);
-    box.appendChild(h4);
-    box.appendChild(pMeta);
-    box.appendChild(pSteps);
     box.appendChild(ol);
+  }
+
+  function renderQuizResult() {
+    let top = -1;
+    Object.keys(scores).forEach(function (k) {
+      if (scores[k] > top) top = scores[k];
+    });
+    const winners = Object.keys(scores).filter(function (k) { return scores[k] === top; });
+
+    const box = document.createElement("div");
+    box.className = "quiz-result-box";
+
+    if (winners.length > 1) {
+      const intro = document.createElement("p");
+      intro.style.margin = "0 0 10px";
+      intro.style.fontWeight = "700";
+      intro.textContent = "Ұпай тең түсті (" + top + " балл) — сізге мына " + winners.length + " бағыт қатар сәйкес келеді:";
+      box.appendChild(intro);
+      winners.forEach(function (key, idx) {
+        if (idx > 0) {
+          const hr = document.createElement("hr");
+          hr.style.border = "0";
+          hr.style.borderTop = "1px solid var(--line)";
+          hr.style.margin = "12px 0";
+          box.appendChild(hr);
+        }
+        appendTrackBlock(box, TRACKS[key], (idx + 1) + "-бағыт");
+      });
+    } else {
+      appendTrackBlock(box, TRACKS[winners[0]], "Ұсынылатын бағыт");
+    }
+
     logEl.appendChild(box);
     scrollBottom();
     quizIndex = -1;
   }
 
   function renderQuizStep() {
+    if (quizIndex < 0) return;
     if (quizIndex >= QUIZ.length) {
       renderQuizResult();
       return;
     }
-    const q = QUIZ[quizIndex];
+    const stepIdx = quizIndex;
+    const q = QUIZ[stepIdx];
     const card = document.createElement("div");
     card.className = "quiz-card";
 
@@ -229,6 +279,7 @@
       btn.className = "quiz-opt";
       btn.textContent = o.label;
       btn.addEventListener("click", function () {
+        if (quizIndex !== stepIdx) return;
         disableQuizButtons(card);
         Object.keys(o.score).forEach(function (k) {
           scores[k] = (scores[k] || 0) + o.score[k];
@@ -246,6 +297,7 @@
   }
 
   function startQuiz() {
+    disableQuizButtons(logEl);
     scores = { web: 0, design: 0, data: 0, smm: 0 };
     quizIndex = 0;
     addMessage("me", "Кәсіби бағыт тестін өткім келеді (5 сұрақ)");
@@ -256,7 +308,7 @@
   function ask(text) {
     const clean = text.trim();
     if (!clean) return;
-    if (clean.toLowerCase().includes("тест")) {
+    if (isQuizTrigger(clean)) {
       startQuiz();
       return;
     }

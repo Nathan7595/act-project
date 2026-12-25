@@ -66,7 +66,7 @@
             <p class="small muted">Excel/SQL есептері, Python скрипттері, API байланыстыру және бизнес-процестерді автоматтандыру.</p>
           </div>
           <div class="box">
-            <h3>Маркетинг / Медиа</h3>
+            <h3>Маркетинг және мәтін</h3>
             <p class="small muted">SMM сүйемелдеу, жарнама мәтіні және Reels/YouTube бейнемонтажы. Шағын бизнеспен жұмыс көп.</p>
           </div>
         </div>
@@ -127,7 +127,7 @@
               <tr>
                 <th><button type="button" class="sort-btn" data-sort="name" data-label="Мамандық">Мамандық <span class="sort-ind">↕</span></button></th>
                 <th><button type="button" class="sort-btn" data-sort="category" data-label="Санат">Санат <span class="sort-ind">↕</span></button></th>
-                <th>Негізгі құралдар</th>
+                <th><button type="button" class="sort-btn" data-sort="tools" data-label="Негізгі құралдар">Негізгі құралдар <span class="sort-ind">↕</span></button></th>
                 <th><button type="button" class="sort-btn" data-sort="priceKzt" data-label="Орташа бағасы">Орташа баға (₸) <span class="sort-ind">↓</span></button></th>
                 <th><button type="button" class="sort-btn" data-sort="priceUsd" data-label="Баламасы">Балама ($) <span class="sort-ind">↕</span></button></th>
                 <th><button type="button" class="sort-btn" data-sort="demand" data-label="Сұраныс">Сұраныс <span class="sort-ind">↕</span></button></th>
@@ -138,7 +138,9 @@
           </table>
         </div>
 
-        <div class="status-line info" id="tableStatus" role="status">Доллар баламасы есептік 1 USD = 500 ₸ бағамымен көрсетілген. Нақты нарықтық бағамды <a href="ai-hub.html">AI-агенттен</a> тексеруге болады.</div>
+        <div class="status-line info" id="tableStatus" role="status">Нақты нарықтық бағамды <a href="ai-hub.html">AI-агенттен</a> тексеруге болады.</div>
+        <p class="small muted" id="tableRateNote" style="margin:6px 0 0;"></p>
+        <p class="small muted" style="margin:4px 0 0;">Дереккөз: Upwork, Kwork ашық мөлшерлемелері мен ҚР Ұлттық статистика бюросы (2025) деректеріне сүйенген жиынтық бағалау.</p>
 
         <div class="editor-card">
           <h3 id="formTitle">Жаңа мамандық қосу</h3>
@@ -170,8 +172,9 @@
             </label>
             <label class="field">
               Орташа жоба құны (₸)
-              <input id="fPrice" type="number" min="10000" step="5000" placeholder="250000" required>
+              <input id="fPrice" type="number" min="10000" max="5000000" step="5000" placeholder="250000" required>
             </label>
+            <div class="status-line span-3" id="formStatus" role="alert" aria-live="polite" style="margin-top:0;min-height:0;"></div>
             <div class="span-3" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
               <button type="submit" class="btn" id="saveRowBtn">Кестеге қосу</button>
               <button type="button" class="btn alt" id="cancelEditBtn" style="display:none">Өңдеуді тоқтату</button>
@@ -187,7 +190,7 @@
       <div class="footer-grid">
         <div class="footer-meta">
           <p class="footer-title">Цифрлық еркіндік — оқу веб-жобасы</p>
-          <p><strong>Автор:</strong> Дүйсен Нұржан (Дүйсен Нұржан Нишанбайұлы)</p>
+          <p><strong>Автор:</strong> Дүйсен Нұржан Нишанбайұлы</p>
           <p><strong>Оқу орны:</strong> «Нархоз университеті» КЕАҚ, Цифрлық технологиялар мектебі</p>
           <p><strong>Мамандық:</strong> Digital Engineering, 1-курс • <strong>Пән:</strong> АКТ</p>
         </div>
@@ -205,9 +208,8 @@
           <p class="footer-title">Байланыс</p>
           <ul class="footer-links">
             <li><a href="mailto:nurzhan.duisen@narxoz.kz">nurzhan.duisen@narxoz.kz</a></li>
-            <li><a href="https://upwork.com" target="_blank" rel="noopener">Upwork</a></li>
-            <li><a href="https://behance.net" target="_blank" rel="noopener">Behance</a></li>
-            <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/Nathan7595/act-project" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://nathan7595.github.io/act-project/" target="_blank" rel="noopener noreferrer">GitHub Pages (онлайн)</a></li>
           </ul>
         </div>
       </div>
